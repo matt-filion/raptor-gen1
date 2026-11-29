@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passenger USB Drop-in</title>
+<meta name="description" content="A USB charger that drops into the passenger-side cigarette lighter hole on a Gen 1 Ford Raptor, after shaving two small tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1012;
+    --surface: #17191c;
+    --surface-2: #1f2226;
+    --line: #2c3036;
+    --text: #e9eaec;
+    --muted: #9aa0a8;
+    --red: #e3342f;
+    --red-soft: rgba(227, 52, 47, .14);
+    --ground: #c9ced6;
+    --warn-bg: #2a2214;
+    --warn-line: #6b5523;
+    --warn-text: #f1d48a;
+    --radius: 12px;
+    --maxw: 1040px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f5f5f3;
+      --surface: #ffffff;
+      --surface-2: #efefec;
+      --line: #dcdcd7;
+      --text: #17191c;
+      --muted: #5c626b;
+      --red: #c8231e;
+      --red-soft: rgba(200, 35, 30, .09);
+      --ground: #3b4048;
+      --warn-bg: #fff6df;
+      --warn-line: #e6c871;
+      --warn-text: #6b4e00;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--red); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 {
+    font-family: "Barlow Condensed", Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    line-height: 1.05;
+    margin: 0 0 .5em;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 78vh;
+    display: flex;
+    align-items: flex-end;
+    background: #000 url("images/positive-run.jpg") center/cover no-repeat;
+    color: #fff;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.92) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 56px; }
+  .kicker {
+    display: inline-block;
+    font: 600 13px/1 Inter, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--red);
+    padding: 7px 10px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(44px, 9vw, 96px); font-weight: 800; }
+  .hero h1 s { text-decoration-thickness: 6px; text-decoration-color: var(--red); opacity: .75; }
+  .hero p { max-width: 620px; font-size: clamp(17px, 2.2vw, 20px); color: #e2e2e2; margin: 0; }
+
+  /* Sections */
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section h2 { font-size: clamp(32px, 5vw, 48px); }
+  .lede { font-size: 18px; color: var(--muted); max-width: 720px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .card h3 { font-size: 22px; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+
+  .diagram {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-top: 28px;
+  }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram text { font-family: Inter, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 4px 0; color: var(--muted); font-size: 14px; }
+  .legend i { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+
+  /* Steps */
+  .step {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 36px;
+    align-items: start;
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+  }
+  .step:first-of-type { border-top: 0; padding-top: 24px; }
+  .step.step-wide { grid-template-columns: 1fr; }
+  .step.step-wide .card { margin-top: 8px; }
+  .step:nth-of-type(even) { grid-template-columns: 1fr 1.15fr; }
+  .step:nth-of-type(even) .media { order: 2; }
+  @media (max-width: 860px) {
+    .step, .step:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; }
+    .step:nth-of-type(even) .media { order: 0; }
+  }
+  .step-num {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 6px;
+  }
+  .chip {
+    font: 600 12px/1 Inter, sans-serif;
+    letter-spacing: .04em;
+    text-transform: none;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    padding: 5px 8px;
+    border-radius: 999px;
+  }
+  .step h3 { font-size: clamp(28px, 4vw, 38px); }
+  .step p { margin: 0 0 1em; }
+
+  .media { display: grid; gap: 12px; }
+  .media.two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 520px) { .media.two { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  .shot {
+    padding: 0; border: 0; background: none; cursor: zoom-in;
+    border-radius: var(--radius); overflow: hidden; width: 100%;
+    display: block; position: relative;
+  }
+  .shot img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; transition: transform .3s ease; }
+  .shot:hover img { transform: scale(1.03); }
+  .shot:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+  .tip, .warn {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 1.2em 0;
+    font-size: 15px;
+  }
+  .tip { background: var(--red-soft); border-left: 4px solid var(--red); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-text); }
+  .tip strong, .warn strong { display: block; margin-bottom: 2px; }
+
+  .lugs {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 1.2em 0;
+    font-size: 15px;
+  }
+  .lugs h4 {
+    margin: 0 0 8px;
+    font: 600 12px/1 Inter, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .lugs dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+  .lugs dt { font-weight: 600; white-space: nowrap; }
+  .lugs dd { margin: 0; color: var(--muted); }
+  .lugs p { margin: 10px 0 0; color: var(--muted); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+
+  /* Lightbox */
+  dialog.lightbox {
+    border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh;
+  }
+  dialog.lightbox::backdrop { background: rgba(0,0,0,.88); }
+  dialog.lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 8px; margin: 0 auto; }
+  dialog.lightbox p { color: #ddd; text-align: center; margin: 10px 0 0; font-size: 14px; }
+  dialog.lightbox button {
+    position: fixed; top: 14px; right: 18px;
+    background: rgba(255,255,255,.12); color: #fff; border: 0;
+    width: 44px; height: 44px; border-radius: 50%; font-size: 24px; cursor: pointer;
+  }
+</style>
+<style>
+  .hero.short { min-height: 56vh; }
+  .parts-list { margin: 0; padding-left: 20px; }
+  .parts-list li { margin: 6px 0; }
+  .shot.small { max-width: 420px; }
+</style>
+</head>
+<body>
+
+<header class="hero short" style="background:#141518">
+  <a href="../" style="position:absolute;top:18px;left:16px;z-index:2;color:#fff;text-decoration:none;font:600 14px/1 Inter,sans-serif;background:rgba(0,0,0,.45);padding:9px 12px;border-radius:999px">&larr; All Raptor projects</a>
+  <div class="wrap">
+    <span class="kicker">Gen 1 Ford Raptor 6.2L &middot; Interior</span>
+    <h1>Passenger USB drop-in</h1>
+    <p>For those who like their passengers: a USB charger that fits directly into the passenger-side cigarette lighter hole.</p>
+  </div>
+</header>
+
+<main>
+  <section id="parts">
+    <div class="wrap">
+      <h2>Parts</h2>
+      <div class="card">
+        <ul class="parts-list">
+          <li><a href="https://www.amazon.com/dp/B0FZQMT7XG" target="_blank" rel="noopener">USB charger insert for the lighter hole</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <h2>The install</h2>
+
+      <article class="step">
+        <div class="media">
+          <figure>
+            <button class="shot small" type="button"><img src="images/installed.jpg" alt="USB charger installed in the passenger-side lighter hole on the Raptor dash" loading="lazy"></button>
+            <figcaption>Installed in the passenger-side lighter hole.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="step-num">Step 1</div>
+          <h3>Shave two tabs, then drop it in</h3>
+          <p>It fits directly. The only modification is shaving down two little tabs inside the cigarette lighter hole.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Work on your own vehicle's electrical system at your own risk.</div>
+</footer>
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <button type="button" aria-label="Close">&times;</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script>
+  const dlg = document.querySelector('dialog.lightbox');
+  const big = dlg.querySelector('img');
+  const cap = dlg.querySelector('p');
+  document.querySelectorAll('.shot').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      big.src = img.src; big.alt = img.alt;
+      const fc = btn.closest('figure')?.querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : '';
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', e => { if (e.target !== big) dlg.close(); });
+</script>
+</body>
+</html>
